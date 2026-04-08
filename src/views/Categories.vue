@@ -42,6 +42,9 @@ const selectedCategory = computed(() => {
 watch(
   () => route.params.category,
   async (newCategory) => {
+    // Reset filters when category changes
+    activeTags.value = [];
+
     if (newCategory) {
       // Wait for DOM to update
       await nextTick();
@@ -54,11 +57,15 @@ watch(
     }
   }
 );
+
+const clearFilters = () => {
+  activeTags.value = [];
+};
 </script>
 
 <template>
   <div
-    class="p-4 flex flex-col items-center min-h-screen pb-76 overscroll-contain"
+    class="p-4 flex flex-col items-center min-h-screen pb-16 overscroll-contain"
   >
     <!-- Breadcrumbs -->
     <nav
@@ -79,6 +86,8 @@ watch(
         v-for="tag in allTags"
         :key="tag"
         @click="toggleTag(tag)"
+        :aria-label="`Filter by ${tag}`"
+        :aria-pressed="activeTags.includes(tag)"
         class="px-3 py-1 rounded-full border transition"
         :class="
           activeTags.includes(tag)
@@ -87,6 +96,14 @@ watch(
         "
       >
         {{ tag }}
+      </button>
+      <button
+        v-if="activeTags.length > 0"
+        @click="clearFilters"
+        aria-label="Clear all filters"
+        class="px-3 py-1 rounded-full border border-red-400 bg-red-50 text-red-700 hover:bg-red-100 transition"
+      >
+        Clear Filters
       </button>
     </div>
 
@@ -98,7 +115,7 @@ watch(
           v-for="category in categories"
           :key="category.id"
           :to="`/products/${category.name}`"
-          class="px-3 py-1 rounded-lg bg-gray-200 hover:bg-gray-200 cursor-pointer hover:bg-green-100 transition flex flex-col items-center shadow-xl transform hover:scale-105"
+          class="px-3 py-1 rounded-lg bg-gray-200 cursor-pointer hover:bg-green-100 transition flex flex-col items-center shadow-xl transform hover:scale-105"
           :class="{
             'bg-green-200 border-green-400':
               route.params.category === category.name,
@@ -123,7 +140,17 @@ watch(
       </h1>
 
       <!-- Product Grid -->
-      <div class="flex flex-wrap justify-center gap-4">
+      <div
+        v-if="
+          (selectedCategory
+            ? filteredProducts.filter(
+                (p) => p.category === selectedCategory.name
+              )
+            : filteredProducts
+          ).length > 0
+        "
+        class="flex flex-wrap justify-center gap-4"
+      >
         <router-link
           v-for="product in selectedCategory
             ? filteredProducts.filter(
@@ -144,9 +171,15 @@ watch(
           <h2 class="text-sm font-semibold text-center">{{ product.name }}</h2>
         </router-link>
       </div>
-    </div>
 
-    <!-- If no category selected -->
-    <div class="text-gray-500 italic">Please choose a category above.</div>
+      <!-- No Products Found Message -->
+      <div
+        v-else
+        class="text-center py-12 text-gray-500"
+      >
+        <p class="text-lg font-semibold mb-2">No products found</p>
+        <p class="text-sm">Try adjusting your filters</p>
+      </div>
+    </div>
   </div>
 </template>

@@ -40,7 +40,7 @@ export const categories = [
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Dairy",
     logo: { img: "/DairyPhotos/chobanistrawberry.png" },
     products: [
@@ -77,7 +77,7 @@ export const categories = [
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Juice",
     logo: { img: "/JuicePhotos/applejuice.png" },
     products: [
@@ -114,7 +114,7 @@ export const categories = [
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Energy Drinks",
     logo: { img: "/EnergyDrinkPhotos/redbull.png" },
     products: [
@@ -161,7 +161,7 @@ export const categories = [
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Sodas",
     logo: { img: "/SodaPhotos/coke.png" },
     products: [
@@ -198,7 +198,7 @@ export const categories = [
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Water",
     logo: { img: "/WaterPhotos/icelandic.png" },
     products: [
@@ -208,7 +208,7 @@ export const categories = [
         img: "/WaterPhotos/icelandic.png",
         description: "Icelandic Natural Spring Water",
         category: "Water",
-        caffeine: 40,
+        caffeine: 0,
         country: "Iceland",
         tags: ["Water"],
       },
@@ -218,7 +218,7 @@ export const categories = [
         img: "/WaterPhotos/fiji.png",
         description: "Fiji Water",
         category: "Water",
-        caffeine: 40,
+        caffeine: 0,
         country: "Fiji",
         tags: ["Water"],
       },
@@ -228,14 +228,14 @@ export const categories = [
         img: "/WaterPhotos/spellegrino.png",
         description: "San Pellegrino Sparkling Water",
         category: "Water",
-        caffeine: 40,
+        caffeine: 0,
         country: "Italy",
         tags: ["Water"],
       },
     ],
   },
   {
-    id: categoryId,
+    id: categoryId++,
     name: "Tea",
     logo: { img: "/TeaPhotos/azgreentea.png" },
     products: [
@@ -251,9 +251,9 @@ export const categories = [
       },
       {
         id: productId++,
-        name: "Ito En Unsweetend Green Tea",
+        name: "Ito En Unsweetened Green Tea",
         img: "/TeaPhotos/greentea.png",
-        description: "Ito En Unsweetend Green Tea",
+        description: "Ito En Unsweetened Green Tea",
         category: "Tea",
         caffeine: 53,
         country: "Japan",
@@ -273,7 +273,7 @@ export const categories = [
         id: productId++,
         name: "Snapple Peach Tea Zero Sugar",
         img: "/TeaPhotos/snapplepeachzero.png",
-        description: "Peach Tea Tea Zero Sugar",
+        description: "Peach Tea Zero Sugar",
         category: "Tea",
         caffeine: 40,
         country: "USA",
